@@ -1,0 +1,5 @@
+synced_categories=24
+total_payloads=2870
+verify_ok=True
+db=/agent/repos/tmp-6d4cc0096b90288b/master/tophat/data/tophat.sqlite
+payload_db=/agent/repos/tmp-6d4cc0096b90288b/master/tophat/payload_db

@@ -1,0 +1,39 @@
+{
+  "author": "dntaskmehow",
+  "sources": [
+    "/agent/repos/tmp-6d4cc0096b90288b/master/0DPayloads",
+    "/agent/repos/tmp-6d4cc0096b90288b/master/A1/0DPayloads"
+  ],
+  "years": "/agent/repos/tmp-6d4cc0096b90288b/master/0DP-years23-26",
+  "per_category": {
+    "cmdi_quote_wrap": 250,
+    "deser_rce": 250,
+    "fileupload_rce": 250,
+    "jndi_inject": 250,
+    "json_injection_lite": 250,
+    "lfi_traversal": 250,
+    "sqli_hint": 250,
+    "ssrf_cloud": 250,
+    "ssti_el": 250,
+    "ssti_math": 250,
+    "xxe_probe": 250,
+    "years23_26_cmdi": 12,
+    "years23_26_deser_probe": 6,
+    "years23_26_fileupload": 3,
+    "years23_26_graphql": 9,
+    "years23_26_jndi_probe": 6,
+    "years23_26_jwt": 9,
+    "years23_26_lfi": 9,
+    "years23_26_prompt_probe": 3,
+    "years23_26_sqli": 15,
+    "years23_26_ssrf": 18,
+    "years23_26_ssti": 12,
+    "years23_26_xss": 12,
+    "years23_26_xxe": 6
+  },
+  "ok": true,
+  "total_payloads": 2870,
+  "categories": 24,
+  "mismatches": [],
+  "missing_payload_files": 0
+}
