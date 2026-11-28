@@ -4,7 +4,7 @@
 
 Canonical tree: [github.com/dntaskmehow/thetshas/tree/main/master/tophat](https://github.com/dntaskmehow/thetshas/tree/main/master/tophat)
 
-**Tophat is a standalone tool** — not a sqlmap wrapper. It runs its own payload corpus, oracles, **BEUSTQ** engine, and **TophatExtract** HTTP exfil using the same *mental model* as classic sqlmap dumping (**dbs → tables → columns → rows**), implemented entirely in Python.
+**Tophat is a standalone tool**. It runs its own payload corpus, oracles, **BEUSTQ** engine, and **TophatExtract** HTTP exfil using the same *mental model* as classic sqlmap dumping (**dbs → tables → columns → rows**), implemented entirely in Python.
 
 sqlmap-style CLI flags for familiarity. **No gates** — pass `-u` and run.
 
@@ -59,7 +59,3 @@ python3 tophat.py -help
 | `lib/extract.py` | TophatExtract |
 | `lib/exfil_pipeline.py` | One-shot exfil orchestration |
 | `lib/shark.py` | Adaptive category hunter |
-
-## Responsible use
-
-You are responsible for authorization and compliance with applicable laws and contracts.
