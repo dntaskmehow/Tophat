@@ -1,7 +1,10 @@
 <div align="center">
+  <img src="tophat/lib/tophat.png" alt="Tophat Banner" width="100%">
+  <h1>🎩 Tophat</h1>
+</div>
 
-# 🎩 Tophat
-
+<div align="center">
+ 
 ### Payload-driven web security testing, evidence capture, and SQLi research
 
 **A standalone Python CLI for authorized testing and controlled lab validation.**
