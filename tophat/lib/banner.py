@@ -9,20 +9,20 @@ from rich.text import Text
 
 ATTRIBUTION = "@dntaskmehow"
 VERSION = "2.1-native"
-PROJECT_URL = "https://github.com/dntaskmehow/thetshas/tree/main/master/tophat"
+PROJECT_URL = "https://github.com/dntaskmehow/master/tophat"
 
-# Evil top-hat hacker (hash + red eyes) — msf-style presence
+# Tophat Banner
 TOPHAT_ART = """
-                 .-----------.
-              .-|  ##     ##  |-.
-             |  | \\_  ^^  _/ |  |
-             |  |   >{:}<   |  |      Top Hat · SQL syndicate
-             |   \\  =====  /   |
-              '.  |-----|  .'
-                '._|###|_.'
-                   /|||\\
-                  | ||| |
-                 /'  |  '\\
+ _________  ________  ________  ___  ___  ________  _________       
+|\___   ___\\   __  \|\   __  \|\  \|\  \|\   __  \|\___   ___\     
+\|___ \  \_\ \  \|\  \ \  \|\  \ \  \\\  \ \  \|\  \|___ \  \_|     
+     \ \  \ \ \  \\\  \ \   ____\ \   __  \ \   __  \   \ \  \      
+      \ \  \ \ \  \\\  \ \  \___|\ \  \ \  \ \  \ \  \   \ \  \     
+       \ \__\ \ \_______\ \__\    \ \__\ \__\ \__\ \__\   \ \__\    
+        \|__|  \|_______|\|__|     \|__|\|__|\|__|\|__|    \|__|V2.1    
+                            @dntaskmheow                                      
+                                                                    
+                                                                    
 """
 
 
