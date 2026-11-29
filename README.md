@@ -100,7 +100,7 @@ Use a category that appears in `--list-categories`; `--dry-run` reports the numb
 
 ```bash
  python3 tophat.py \
-  -u 'http://notrack.ai/ql?id=1' \
+  -u 'http://YOURTARGET.com/ql?id=1' \
   --category sqli_hint \
  -v \
 --dry-run
