@@ -20,6 +20,7 @@
 ---
 
 ## What is Tophat?
+Leave a ⭐ if this worked for you as it shows other's Tophat's validity and I love the support!
 
 Tophat is a command-line Python based project that loads categorized payloads, sends controlled HTTP requests, evaluates responses, and can save findings and run evidence. Its SQL injection components include the **BEUSTQ** technique family and a native dump/extraction workflow; its adaptive **Shark** mode can pivot through configured categories and methods.
 
