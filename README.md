@@ -4,7 +4,8 @@
 </div>
 
 <div align="center">
- 
+  
+> #### 👩‍💻⬆️ For details about v2.2 coming soon, please refer to the bottom of the page. 
 ### Payload-driven web security testing, evidence capture, and SQLi research
 
 **A standalone Python CLI for authorized testing and controlled lab validation.**
@@ -496,3 +497,97 @@ Contributions that improve correctness, documentation, maintainability, test cov
 Tophat is distributed under the [MIT License](LICENSE). Copyright © 2026 [dntaskmehow](https://github.com/dntaskmehow).
 
 The project credits and canonical tree attribution in [`tophat/README.md`](tophat/README.md) refer to the upstream payload/tooling context. See that file and the individual source notices for attribution details.
+
+# 👩‍💻⬆️ Version 2.2 Coming Soon! 
+
+> Version 2.2 already and will include 👇
+
+## 1. New Extraction mechanics on the following:
+
+### A. Updated In-band's (UNION)
+
+When reflections appear on the page, BEUSTQ appends `UNION SELECT` with marker-wrapped inner SQL:
+
+```sql
+SELECT CONCAT('qpxzq', (SELECT schema_name FROM information_schema.schemata LIMIT 12), 'qzvzq')
+```
+
+Regex: `qpxzq(.*?)qzvzq` → parsed tokens.
+
+### B. Updated Inference's (boolean blind)
+
+When the app does not reflect rows, BEUSTQ asks true/false questions (response length delta) and **ASCII bisection** per character (`SUBSTRING` + `ASCII`).
+
+### C. Updated Error channel's
+
+`EXTRACTVALUE` / syntax errors → DBMS fingerprint and version leaks (`lib/beustq.py`).
+
+### D. Updated Time blind (bounded)
+
+`IF(cond,SLEEP(n),0)` gates exist for confirmation (`T13`/`T14`); kept **fast** by default — not the primary path.
+
+### E. NEW Wordlist-assisted blind
+
+`data/wordlists/the_dntask_wordlist.txt` feeds **table EXISTS** checks when UNION catalog fails (`T11`). Alias: `--wordlist dntask` / `load_dntask_schema_lines()`.
+
+### F. NEW Optional local LLM
+
+`--llm-guess` → `lib/llm_guess.py` (subprocess, ~2.5s cap). Env: `TOPHAT_LLM_CMD`, `TOPHAT_LLM_BIN`, `VULNLLM_PATH`, or `vulnllm` on `PATH`. **Off unless you opt in.**
+
+---
+
+## 2. Twenty NEW custom enumeration techniques
+
+Run `python3 tophat.py --list-techniques`. Registry: `lib/enum_techniques.py`.
+
+| ID | Channel | Summary |
+|----|---------|---------|
+| T01 | U | UNION ORDER BY column count |
+| T02 | U | `information_schema.schemata` in-band |
+| T03 | U | `information_schema.tables` in-band |
+| T04 | U | `information_schema.columns` in-band |
+| T05 | U | GROUP_CONCAT / marker row bundles |
+| T06 | U | LIMIT offset row streaming |
+| T07 | E | EXTRACTVALUE fingerprint |
+| T08 | E | UPDATEXML error channel (MySQL) |
+| T09 | B | Boolean length delta |
+| T10 | B | ASCII bisection blind strings |
+| T11 | W | Wordlist table EXISTS |
+| T12 | B | Blind `SELECT database()` |
+| T13 | T | SLEEP time gate |
+| T14 | T | Conditional IF+SLEEP |
+| T15 | U | Marker delimiter sandwich |
+| T16 | U | Column separator `:~:` |
+| T17 | U | Tamper chain rotation (`lib/tamper.py`) |
+| T18 | U | SQLite `sqlite_master` |
+| T19 | L | Local LLM name proposals |
+| T20 | E | HTTP banner (`Server`, `X-Powered-By`, OS hint) |
+
+---
+
+## 3. NEW Delimiter sandwich and terminal rendering
+
+**Markers** (`lib/beustq.py`):
+
+- Left / right: `qpxzq` … `qzvzq`
+- Column middle: `:~:`
+
+**Dump row SQL (concept):**
+
+```sql
+SELECT CONCAT('qpxzq', CONCAT_WS(':~:', col1, col2), 'qzvzq')
+FROM `db`.`table` LIMIT 0,1;
+```
+
+**Pipeline:**
+
+```
+HTTP response → regex marker extract → split columns → dict of columns
+    → lib/dump_render.db_table_values() → ASCII grid + evidence files
+    → lib/dump_cache.save_artifact() → ~/.local/share/tophat/output/<host>/session.sqlite
+```
+
+**TUI note:** `lib/tui.py` can decouple parse workers from display (tree for dbs/tables/columns is the intended evolution); CLI prints streaming ASCII today.
+
+⭐ If you want v2.2! It's dropping sooner than you think!
+
