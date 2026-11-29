@@ -22,9 +22,11 @@ from .tui import pick_category, run_tui
 console = Console()
 
 BIG_HELP = """
-Tophat · @dntaskmehow — inspect · extract · dump
++----------------------------------------------------+
 
-Payloads live in payload_db/ (copied from master/0DPayloads — originals never moved).
+|  Tophat · @dntaskmehow — inspect · extract · dump  |
++----------------------------------------------------+
+         Payloads live in payload_db
 
 USAGE:
   tophat.py -u URL --category lfi_traversal
