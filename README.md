@@ -58,7 +58,7 @@ The repository currently contains the application under [`tophat/`](tophat/), al
 ### 1. Requirements
 
 - Python 3 (Python 3.10 or newer recommended).
-- `pip` and network access only when testing an authorized service.
+- `pip` and network access when testing a non-local service.
 - A payload corpus. The repository includes `payload_db/` and `data/` artifacts; synchronization can rebuild these from recognized sibling source directories if you have them.
 
 ### 2. Install dependencies
