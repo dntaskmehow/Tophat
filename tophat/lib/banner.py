@@ -69,7 +69,7 @@ def print_banner(console: Console | None = None, *, tip: str = "") -> None:
         style="dim",
     )
     bar4 = Text(PROJECT_URL, style="cyan link")
-    bar5 = Text(f"{ATTRIBUTION} · standalone payload orchestrator · no external sqlmap", style="green")
+    bar5 = Text(f"{ATTRIBUTION} · standalone payload orchestrator & sqli injection framework", style="green")
     if tip:
         bar0 = Text(f"[*] Tip: {tip}", style="italic dim")
         body = Group(bar0, logo, bar1, bar2, bar3, bar4, bar5)
