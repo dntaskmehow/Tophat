@@ -18,9 +18,9 @@
 
 ## What is Tophat?
 
-Tophat is a command-line security-testing project that loads categorized payloads, sends controlled HTTP requests, evaluates responses, and can save findings and run evidence. Its SQL injection research components include the **BEUSTQ** technique family and a native dump/extraction workflow; its adaptive **Shark** mode can pivot through configured categories and methods. It is designed to work as a standalone tool rather than requiring an external sqlmap executable.
+Tophat is a command-line Python based project that loads categorized payloads, sends controlled HTTP requests, evaluates responses, and can save findings and run evidence. Its SQL injection components include the **BEUSTQ** technique family and a native dump/extraction workflow; its adaptive **Shark** mode can pivot through configured categories and methods.
 
-The repository currently contains the application under [`tophat/`](tophat/), along with payload synchronization utilities, tests/lab helpers, and this landing page. Tophat is under active development; flags, supported payload categories, and behavior can change. Run `python3 tophat.py -help` from the application directory for the authoritative CLI help for your checkout.
+The repository currently contains the application under [`tophat/`](tophat/), along with payload synchronization utilities, tests/lab helpers. Tophat is under active development; flags, supported payload categories, and behavior can change. Run `python3 tophat.py -help` from the application directory for the authoritative CLI help for your checkout.
 
 > **Use only on systems you own or have explicit written permission to assess.** Tophat can send SQL injection test inputs and may retrieve data when extraction features are enabled. Read [Authorization and safe use](#-authorization-and-safe-use) before running it.
 
