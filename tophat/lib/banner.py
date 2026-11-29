@@ -15,7 +15,7 @@ from rich.text import Text
 
 ATTRIBUTION = "@dntaskmehow"
 VERSION = "2.1-native"
-PROJECT_URL = "https://github.com"
+PROJECT_URL = "https://github.com/dntaskmehow/Tophat"
 
 # Tophat Banner (raw string prevents Python 3.12+ SyntaxWarning on backslashes)
 TOPHAT_ART = r"""
