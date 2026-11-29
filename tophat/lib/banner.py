@@ -12,7 +12,7 @@ VERSION = "2.1-native"
 PROJECT_URL = "https://github.com/dntaskmehow/master/tophat"
 
 # Tophat Banner
-TOPHAT_ART = """
+TOPHAT_ART = r"""
  _________  ________  ________  ___  ___  ________  _________       
 |\___   ___\\   __  \|\   __  \|\  \|\  \|\   __  \|\___   ___\     
 \|___ \  \_\ \  \|\  \ \  \|\  \ \  \\\  \ \  \|\  \|___ \  \_|     
