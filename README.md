@@ -205,11 +205,11 @@ python3 sync_payloads.py --verify-only
 python3 sync_payloads.py --fresh
 ```
 
-### Bounded category probe (localhost lab)
+### Bounded category probe 
 
 ```bash
 python3 tophat.py \
-  -u 'http://127.0.0.1:48777/sql?id=1' \
+  -u 'http://YOURTARGET.com/sql?id=1' \
   --category sqli_hint \
   --param id \
   --max 5 \
@@ -219,11 +219,11 @@ python3 tophat.py \
   -v
 ```
 
-### JSON request shape (localhost lab)
+### JSON request shape 
 
 ```bash
 python3 tophat.py \
-  -u 'http://127.0.0.1:48777/login' \
+  -u 'http://YOURTARGET.com/login' \
   --json-login \
   --json-key username \
   --category json_injection_lite \
@@ -235,7 +235,7 @@ python3 tophat.py \
 
 ```bash
 python3 tophat.py \
-  -u 'http://127.0.0.1:48777/sql?id=1' \
+  -u 'http://YOURTARGET.com/sql?id=1' \
   --category sqli_hint \
   --param id \
   --max 5 \
@@ -265,18 +265,18 @@ python3 tophat.py \
 
 ```bash
 # Route requests through a local intercepting proxy
-python3 tophat.py -u 'http://127.0.0.1:48777/sql?id=1' \
+python3 tophat.py -u 'http://YOURTARGET.com/sql?id=1' \
   --category sqli_hint --param id --max 5 \
   --proxy http://127.0.0.1:8080 -v
 
 # Add repeatable request headers or a cookie (keep credentials out of shell history)
-python3 tophat.py -u 'http://127.0.0.1:48777/login' \
+python3 tophat.py -u 'http://YOURTARGET.com/login' \
   --category json_injection_lite --method POST \
   --header 'Accept: application/json' \
   --cookie 'session=<test-session>' -v
 
 # Form-encoded POST body; --param selects the field under test
-python3 tophat.py -u 'http://127.0.0.1:48777/search' \
+python3 tophat.py -u 'http://YOURTARGET.com/search' \
   --category sqli_hint --method POST --data 'q=test&sort=recent' \
   --param q --max 5 -v
 ```
