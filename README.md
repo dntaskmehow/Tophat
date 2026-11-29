@@ -94,17 +94,16 @@ python3 sync_payloads.py --verify-only
 
 If verification reports that the database is missing or out of sync, see [Payload corpus](#-payload-corpus). Rebuilding requires the source payload directories described there.
 
-### 4. Start with a dry run
+### 4. Start with your first dry run.
 
 Use a category that appears in `--list-categories`; `--dry-run` reports the number of loaded payloads without sending requests:
 
 ```bash
-python3 tophat.py \
-  -u 'http://127.0.0.1:48777/sql?id=1' \
+ python3 tophat.py \
+  -u 'http://notrack.ai/ql?id=1' \
   --category sqli_hint \
-  --max 5 \
-  --dry-run \
-  --no-banner
+ -v \
+--dry-run
 ```
 
 For an actual request test, use the [included localhost-only lab](#-local-lab-and-validation), or another target you are explicitly authorized to assess. Do not copy a lab URL pattern and substitute an unrelated public host.
@@ -217,7 +216,7 @@ python3 tophat.py \
   --stop-on-hit \
   --rps 1 \
   --timeout 10 \
-  --no-banner
+  -v
 ```
 
 ### JSON request shape (localhost lab)
@@ -229,7 +228,7 @@ python3 tophat.py \
   --json-key username \
   --category json_injection_lite \
   --max 5 \
-  --no-banner
+  -v
 ```
 
 ### Inspect-only / evidence output
@@ -244,7 +243,7 @@ python3 tophat.py \
   --dump-dir ./tophat_evidence \
   --json \
   -o ./tophat_evidence/results.json \
-  --no-banner
+  -v
 ```
 
 ### Local lab extraction example
@@ -259,7 +258,7 @@ python3 tophat.py \
   --dbms sqlite \
   --dump-limit 10 \
   --dump-dir ./tophat_lab_evidence \
-  --no-banner
+  -v
 ```
 
 ### Proxy, headers, cookies, and POST data
@@ -268,18 +267,18 @@ python3 tophat.py \
 # Route requests through a local intercepting proxy
 python3 tophat.py -u 'http://127.0.0.1:48777/sql?id=1' \
   --category sqli_hint --param id --max 5 \
-  --proxy http://127.0.0.1:8080 --no-banner
+  --proxy http://127.0.0.1:8080 -v
 
 # Add repeatable request headers or a cookie (keep credentials out of shell history)
 python3 tophat.py -u 'http://127.0.0.1:48777/login' \
   --category json_injection_lite --method POST \
   --header 'Accept: application/json' \
-  --cookie 'session=<test-session>' --no-banner
+  --cookie 'session=<test-session>' -v
 
 # Form-encoded POST body; --param selects the field under test
 python3 tophat.py -u 'http://127.0.0.1:48777/search' \
   --category sqli_hint --method POST --data 'q=test&sort=recent' \
-  --param q --max 5 --no-banner
+  --param q --max 5 -v
 ```
 
 ### Common flag groups
@@ -372,7 +371,7 @@ Terminal 2 — use the localhost-only URL:
 cd Tophat/tophat
 python3 tophat.py --list-categories --no-banner
 python3 tophat.py -u 'http://127.0.0.1:48777/sql?id=1' \
-  --category sqli_hint --param id --max 5 --stop-on-hit --no-banner
+  --category sqli_hint --param id --max 5 --stop-on-hit -v
 ```
 
 The checked-in smoke helper exercises several CLI paths against that local lab. Run it only when the server is available and review the script before execution:
