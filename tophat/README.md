@@ -2,11 +2,9 @@
 
 **Attribution: [@dntaskmehow](https://github.com/dntaskmehow)**
 
-Canonical tree: [github.com/dntaskmehow/thetshas/tree/main/master/tophat](https://github.com/dntaskmehow/thetshas/tree/main/master/tophat)
-
 **Tophat is a standalone tool**. It runs its own payload corpus, oracles, **BEUSTQ** engine, and **TophatExtract** HTTP exfil using the same *mental model* as classic sqlmap dumping (**dbs → tables → columns → rows**), implemented entirely in Python.
 
-sqlmap-style CLI flags for familiarity. **No gates** — pass `-u` and run.
+**No gates** — pass `-u` and run.
 
 ## Setup
 
